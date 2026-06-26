@@ -1,0 +1,6 @@
+{
+  "name": "Aibo dan Lab Cara Kerja AI",
+  "description": "Program Konten Interaktif Digital untuk siswa kelas 5-6 SD tentang Pengenalan dan Cara Kerja Kecerdasan Artifisial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aibo dan Lab Cara Kerja AI</title>
+    <!-- Core Application Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" id="app-style-link">
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <!-- Main Full-Width Container -->
+    <div id="app-container">
+
+      <!-- =================================================================
+           VIEW: HALAMAN AWAL (LOGIN SCREEN)
+           ================================================================= -->
+      <section id="view-login" class="view-section active">
+        <div class="welcome-container card">
+
+          <div class="login-aibo-logo animate-float">
+            <img src="asset/img/aibo.png" alt="Robot Aibo" class="login-aibo-img">
+          </div>
+
+          <div class="welcome-title-box">
+            <h1 class="login-title-aibo">Aibo Si Robot AI</h1>
+
+            <p class="login-subtitle-aibo">
+              Literasi dan Etika Kecerdasan Artifisial
+            </p>
+          </div>
+
+          <div class="welcome-subtitle">
+            “Halo, Peneliti AI! Aku Aibo. Hari ini kita akan belajar cara kerja AI melalui input, proses, dan output. Sebelum mulai, isi nama dan kelasmu terlebih dahulu.”
+          </div>
+
+          <form id="login-form" class="login-form">
+            <div class="form-group">
+              <label for="input-name">Nama Lengkap Kamu:</label>
+              <input
+                type="text"
+                id="input-name"
+                class="form-input"
+                placeholder="Masukkan nama panggilan atau nama lengkap..."
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="select-class">Pilih Kelas:</label>
+              <select id="select-class" class="form-input">
+                <option value="">-- Pilih Kelas Kamu --</option>
+                <option value="5">Kelas 5 SD (Fase C)</option>
+                <option value="6">Kelas 6 SD (Fase C)</option>
+              </select>
+            </div>
+
+            <div id="login-error" class="error-message"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Mulai Belajar Bersama Aibo 🚀
+            </button>
+          </form>
+
+        </div>
+      </section>
+      <!-- =================================================================
+           VIEW: DASHBOARD UTAMA (MAIN DASHBOARD)
+           ================================================================= -->
+      <section id="view-dashboard" class="view-section">
+        <!-- Dashboard Header -->
+        <header class="header-bar">
+          <div class="header-logo text-gradient">
+            <span>🤖</span> Aibo Lab AI
+          </div>
+          <div class="header-controls">
+            <button class="btn btn-secondary btn-round-icon" data-goto="pengaturan" title="Pengaturan">⚙️</button>
+            <button class="btn btn-danger" id="btn-logout">Logout 🚪</button>
+          </div>
+        </header>
+
+        <!-- Dashboard Content Grid -->
+        <div class="dashboard-grid">
+          <!-- Sidebar Info Panel (Left) -->
+          <aside class="sidebar-profile">
+            <!-- User Information Card -->
+            <div class="card profile-card">
+              <div class="avatar-container animate-float">👨‍🔬</div>
+              <h3 class="user-name-placeholder text-gradient">Nama Siswa</h3>
+              <span class="badge-profile">Peneliti AI Cilik</span>
+              
+              <div class="user-meta">
+                <div class="meta-row">
+                  <span>Kelas:</span>
+                  <span class="user-class-placeholder">Kelas 5-6 SD</span>
+                </div>
+                <div class="meta-row">
+                  <span>Peran:</span>
+                  <span>Peneliti AI Cilik</span>
+                </div>
+                <div class="meta-row">
+                  <span>Target Fase:</span>
+                  <span>Fase C SD</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Learning Progress Card -->
+            <div class="card progress-container">
+              <div class="progress-header">
+                <span>Progress Lab AI</span>
+                <span id="dash-progress-percent">0%</span>
+              </div>
+              <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="dash-progress-fill"></div>
+              </div>
+              
+              <!-- Checklist of modules -->
+              <div class="progress-bullets">
+                <div class="bullet-item" id="bullet-materi">
+                  <div class="bullet-dot"></div>
+                  <span>Materi: <strong class="bullet-status">Belum Selesai</strong></span>
+                </div>
+                <div class="bullet-item" id="bullet-simulasi">
+                  <div class="bullet-dot"></div>
+                  <span>Simulasi: <strong class="bullet-status">Belum Selesai</strong></span>
+                </div>
+                <div class="bullet-item" id="bullet-game">
+                  <div class="bullet-dot"></div>
+                  <span>Misi Game: <strong class="bullet-status">0/10 Misi</strong></span>
+                </div>
+                <div class="bullet-item" id="bullet-latihan">
+                  <div class="bullet-dot"></div>
+                  <span>Latihan Soal: <strong class="bullet-status">Belum Lulus</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Action Links -->
+            <div class="sidebar-actions">
+              <button class="btn btn-secondary" id="btn-reset-data">⚠️ Reset Semua Data Progress</button>
+            </div>
+          </aside>
+
+          <!-- Main Menu Grid (Right) -->
+          <main class="menu-container">
+            <div class="card menu-intro-card">
+              <div class="menu-intro-text">
+                <h2>Selamat Datang, <span class="user-name-placeholder">Peneliti</span>!</h2>
+                <p>Kamu sekarang menjadi Peneliti AI Cilik. Yuk, bantu Aibo memahami cara kerja kecerdasan artifisial melalui menu seru di bawah ini.</p>
+              </div>
+              <div class="menu-intro-aibo">
+                <img src="asset/img/aibo.png" alt="Robot Aibo" class="aibo-robot-img">
+            </div>
+            </div>
+
+            <div class="menu-grid">
+              <!-- Menu 1: Materi -->
+              <div class="card menu-card" id="menu-card-materi" data-goto="materi">
+                <div class="menu-card-icon" style="background-color: rgba(59, 130, 246, 0.1);">📚</div>
+                <div class="menu-card-info">
+                  <h3>1. Materi Belajar</h3>
+                  <p>Pelajari apa itu AI, cara kerjanya, siklus Input-Proses-Output, dan etika AI.</p>
+                </div>
+              </div>
+
+              <!-- Menu 2: Simulasi -->
+              <div class="card menu-card" id="menu-card-simulasi" data-goto="simulasi">
+                <div class="menu-card-icon" style="background-color: rgba(139, 92, 246, 0.1);">🧪</div>
+                <div class="menu-card-info">
+                  <h3>2. Lab Simulasi AI</h3>
+                  <p>Eksperimen langsung siklus kerja AI bersama Aibo. Lihat input diproses nyata!</p>
+                </div>
+              </div>
+
+              <!-- Menu 3: Game -->
+              <div class="card menu-card" id="menu-card-game" data-goto="game">
+                <div class="menu-card-icon" style="background-color: rgba(245, 158, 11, 0.1);">🎮</div>
+                <div class="menu-card-info">
+                  <h3>3. Misi Game Aibo</h3>
+                  <p>Selesaikan 10 misi interaktif untuk membuktikan pemahaman kerjamu.</p>
+                </div>
+              </div>
+
+              <!-- Menu 4: Latihan -->
+              <div class="card menu-card" id="menu-card-latihan" data-goto="latihan">
+                <div class="menu-card-icon" style="background-color: rgba(16, 185, 129, 0.1);">📝</div>
+                <div class="menu-card-info">
+                  <h3>4. Latihan Soal</h3>
+                  <p>Uji pengetahuanmu dengan 10 soal pilihan ganda. Raih nilai minimal 70!</p>
+                </div>
+              </div>
+
+              <!-- Menu 5: Sertifikat -->
+              <div class="card menu-card locked" id="menu-card-sertifikat" data-goto="sertifikat">
+                <div class="menu-card-icon" style="background-color: rgba(239, 68, 68, 0.1);">🎓</div>
+                <div class="menu-card-info">
+                  <h3>5. Sertifikat Kelulusan</h3>
+                  <p>Buka sertifikat eksklusif atas pencapaianmu sebagai Peneliti AI Cilik.</p>
+                </div>
+                <div class="lock-overlay">🔒 Terkunci</div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW: MATERI PEMBELAJARAN
+           ================================================================= -->
+      <section id="view-materi" class="view-section">
+        <!-- Header -->
+        <header class="subpage-header-box">
+          <div class="subpage-title">
+            <span>📚</span>
+            <div>
+              <h2 class="text-gradient">Materi Pembelajaran</h2>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Aibo dan Lab Cara Kerja AI • Fase C Kelas 5–6 SD</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" data-goto="dashboard">🏛️ Kembali ke Dashboard</button>
+        </header>
+
+        <!-- Sidebar List & Content Page Container -->
+        <div class="subpage-container">
+          <!-- Left side: chapters directory -->
+          <nav class="materi-sidebar">
+            <h3 style="font-size: 1rem; margin-bottom: 8px; border-left: 3px solid var(--color-primary); padding-left: 8px;">Daftar Bab Materi</h3>
+            <div class="materi-list" id="materi-sidebar-list">
+              <!-- Dynamically rendered -->
+            </div>
+          </nav>
+
+          <!-- Right side: Reading panel -->
+          <main class="card materi-content-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 10px;">
+              <h2 id="materi-content-title" style="font-size: 1.4rem;">Materi</h2>
+              <span class="badge badge-purple" id="materi-content-badge">Literasi AI</span>
+            </div>
+
+            <!-- Inner Reading Content -->
+            <article class="materi-body" id="materi-content-body">
+              <!-- Dynamically populated -->
+            </article>
+
+            <!-- Bottom Navigation Bar -->
+            <footer class="materi-navigation-footer">
+              <button class="btn btn-secondary" id="materi-btn-prev">⬅️ Bab Sebelumnya</button>
+              <button class="btn btn-primary" id="materi-btn-next">Bab Berikutnya ➡️</button>
+              <!-- Completed button appears only at the final slide -->
+              <button class="btn btn-success" id="materi-btn-done" style="display: none;">Saya Sudah Membaca Materi ✓</button>
+            </footer>
+          </main>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW: LAB SIMULASI AI
+           ================================================================= -->
+      <section id="view-simulasi" class="view-section">
+        <!-- Header -->
+        <header class="subpage-header-box">
+          <div class="subpage-title">
+            <span>🧪</span>
+            <div>
+              <h2 class="text-gradient">Lab Aibo: Input, Proses, Output</h2>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Eksperimen Langsung Alur Kerja Kecerdasan Artifisial</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" data-goto="dashboard">🏛️ Kembali ke Dashboard</button>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="sim-container">
+          <!-- Left Panel: Input Selector -->
+          <aside class="sim-sidebar">
+            <div class="card" style="padding: 16px;">
+              <h3 style="font-size: 1rem; margin-bottom: 12px; border-left: 3px solid var(--color-primary); padding-left: 8px;">1. Pilih Data Input</h3>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 16px;">Pilihlah salah satu data di bawah ini untuk dikirimkan ke dalam mesin kecerdasan Aibo:</p>
+              
+              <div class="sim-input-list" id="sim-sidebar-list" style="margin-bottom: 16px;">
+                <!-- Dynamically populated -->
+              </div>
+
+              <!-- Button to initiate Aibo's processing manually -->
+              <button class="btn btn-primary" id="sim-btn-process" style="width: 100%; font-weight: bold; padding: 12px; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.5; cursor: not-allowed;" disabled>
+                Proses Input dengan AI ⚙️🧠
+              </button>
+            </div>
+          </aside>
+          <!-- Right Panel: Lab Monitor Screen -->
+          <main class="sim-main-panel">
+            <div class="sim-lab-monitor">
+              <div class="sim-monitor-header">
+                <span>🤖 LAB AIBO: MONITOR VISUAL PENGOLAHAN AI</span>
+                <span class="animate-pulse-glow">● ONLINE</span>
+              </div>
+              <!-- Visual Screen Grid -->
+              <div class="sim-grid-screen">
+                <!-- Box 1: Input Screen -->
+                <div class="sim-screen-block">
+                  <h5>[1] INDERA INPUT</h5>
+                  <div class="sim-block-content" id="sim-monitor-input">
+                    <span style="color:#64748b">[Menunggu Input...]</span>
+                  </div>
+                </div>
+                <!-- Box 2: Mascot / Core Neural Animation -->
+                <div class="sim-center-aibo">
+                  <div class="aibo-neural-node animate-float" id="aibo-brain-node">
+                    <img src="asset/img/aibo.png" alt="Robot Aibo" class="aibo-core-img">
+                  </div>
+                   <div style="font-size: 0.65rem; color: #a78bfa; margin-top: 6px; font-weight: bold; letter-spacing: 1px;"> AIBO ROBO </div>
+                  </div>
+                <!-- Box 3: Output Screen -->
+                <div class="sim-screen-block">
+                  <h5>[3] TEBAKAN OUTPUT</h5>
+                  <div class="sim-block-content" id="sim-monitor-output">
+                    <span style="color:#64748b">[Menunggu Proses...]</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Console step-by-step log -->
+              <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 10px; font-weight: bold;">[2] LOG METODE PROSES & POLA (BRAIN COMPUTATION):</div>
+              <div class="sim-process-terminal" id="sim-monitor-process">
+                <div class="terminal-line">AIBO LAB ONLINE. STANDBY. SILAKAN PILIH INPUT DI SEBELAH KIRI.</div>
+              </div>
+            </div>
+
+            <!-- Feedback section that reveals after animation -->
+            <div class="card sim-feedback-card" id="sim-feedback-panel">
+              <div class="sim-user-judgment">
+                <h4>Aibo telah menebak! Menurutmu, apakah output kecerdasan Aibo di atas sudah tepat?</h4>
+                <div class="judgment-btn-row">
+                  <button class="btn btn-success" id="sim-btn-yes">✔️ Ya, Sangat Tepat!</button>
+                  <button class="btn btn-secondary" id="sim-btn-no">🔍 Perlu Diperiksa Lagi</button>
+                </div>
+              </div>
+
+              <!-- Explanation container -->
+              <div class="sim-explanation-box" id="sim-explanation">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW: GAME INTERAKTIF
+           ================================================================= -->
+      <section id="view-game" class="view-section">
+        <!-- Header -->
+        <header class="subpage-header-box">
+          <div class="subpage-title">
+            <span>🎮</span>
+            <div>
+              <h2 class="text-gradient">Misi Aibo: Pahami Cara Kerja AI</h2>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Selesaikan 10 Tantangan Lab AI untuk Membantu Aibo</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" data-goto="dashboard">🏛️ Kembali ke Dashboard</button>
+        </header>
+
+        <!-- Game Interface -->
+        <div class="game-layout">
+          <!-- Game progress bar representation -->
+          <div class="card" style="padding: 16px;">
+            <div class="game-progress-header">
+              <span id="game-mission-badge" class="badge badge-purple">Misi 1</span>
+              <span style="font-size: 0.85rem; font-weight: bold; color: var(--text-secondary);">Indikator Level Misi:</span>
+            </div>
+            <!-- Progress levels tracker dots -->
+            <div class="mission-indicator-row" id="game-mission-dots">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Main Active Game Workspace Grid -->
+          <div class="game-main-card">
+            <!-- Left Side Card (Mascot status + score) -->
+            <div class="game-card-left">
+              <div class="game-mascot-box animate-float" id="game-mascot">🤖</div>
+              <h3 id="game-mission-title" style="font-size: 1.15rem; color: var(--text-primary);">Nama Misi</h3>
+              <p id="game-mission-instruction" style="font-size: 0.8rem; color: var(--text-secondary);">Misi petunjuk penjelasan</p>
+              
+              <!-- Game State Trackers -->
+              <div class="game-stats" style="margin-bottom: 8px;">
+                <div class="stat-box" title="Kesempatan Nyawa">
+                  <span class="heart">❤️</span> <span id="game-hearts-text">❤️❤️❤️</span>
+                </div>
+                <div class="stat-box" title="Skor Game">
+                  <span class="score">⭐</span> <span id="game-score-text">Skor: 0</span>
+                </div>
+              </div>
+
+              <!-- Back to Dashboard Shortcut -->
+              <button class="btn btn-secondary" data-goto="dashboard" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold; font-size: 0.85rem; padding: 10px; border-radius: 8px;">
+                🏛️ Kembali ke Dashboard
+              </button>
+            </div>
+
+            <!-- Right Side Card (Question + Multiple choices options) -->
+            <div class="card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="game-question-box">
+                <div class="game-question-text" id="game-question-text">Loading Pertanyaan...</div>
+              </div>
+
+              <!-- Options container list -->
+              <div class="game-options-list" id="game-options-container">
+                <!-- Dynamically populated buttons -->
+              </div>
+
+              <!-- Dynamic Game Answer Overlay Alert -->
+              <div class="card game-feedback-card" id="game-feedback-panel">
+                <div class="feedback-header" id="game-feedback-title">
+                  <span class="feedback-icon">🎉</span> <strong>Jawaban Benar!</strong>
+                </div>
+                <div id="game-feedback-text">
+                  Penjelasan singkat jawaban.
+                </div>
+                <div class="feedback-action" id="game-feedback-action" style="margin-top: 10px; display: flex; justify-content: flex-end;">
+                  <button class="btn btn-primary">Misi Selanjutnya ➡️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW: LATIHAN SOAL (QUIZ)
+           ================================================================= -->
+      <section id="view-latihan" class="view-section">
+        <!-- Header -->
+        <header class="subpage-header-box">
+          <div class="subpage-title">
+            <span>📝</span>
+            <div>
+              <h2 class="text-gradient">Latihan Soal Literasi AI</h2>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Uji Pemahaman Komprehensif • Batas Lulus Minimal: 70</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" data-goto="dashboard">🏛️ Kembali ke Dashboard</button>
+        </header>
+
+        <!-- Main Quiz Form Container -->
+        <div class="quiz-container">
+          <!-- Screen 1: Active Questions Screen -->
+          <div class="card quiz-card" id="quiz-question-screen">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span id="quiz-count-text" style="font-size: 0.9rem; font-weight: 700; color: var(--color-secondary);">Pertanyaan 1 dari 10</span>
+              <span class="badge badge-blue">Literasi & Etika AI</span>
+            </div>
+
+            <!-- Quiz Progress bar -->
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-inner" id="quiz-progress-fill"></div>
+            </div>
+
+            <!-- Active Question Label -->
+            <div class="game-question-text" id="quiz-question-text" style="font-size: 1.15rem; margin-bottom: 16px; border:none; padding:0;">
+              Memuat soal pertanyaan...
+            </div>
+
+            <!-- Option list container -->
+            <div class="quiz-options" id="quiz-options-container">
+              <!-- Dynamically populated quiz option buttons -->
+            </div>
+
+            <!-- Real-time Explanation reveal -->
+            <div class="quiz-explanation" id="quiz-explanation-panel" style="display: none;">
+              <!-- Loaded after answer -->
+            </div>
+
+            <!-- Question footer controls -->
+            <div id="quiz-nav-footer" style="margin-top: 24px; display: flex; justify-content: flex-end; border-top: 1px solid var(--card-border); padding-top: 16px;">
+              <!-- Next Question Button populated via JS -->
+            </div>
+          </div>
+
+          <!-- Screen 2: Final Quiz Results Screen -->
+          <div class="card results-card" id="quiz-result-screen" style="display: none;">
+            <div class="score-circle" id="quiz-score-value">
+              0 <span>Skor</span>
+            </div>
+            
+            <h2 id="quiz-result-title" style="font-size: 1.6rem;">Status Hasil</h2>
+            <div id="quiz-result-message" style="color: var(--text-secondary); max-width: 500px; line-height: 1.6;">
+              Pesan evaluasi kelulusan nilai latihan soal.
+            </div>
+
+            <div class="modal-buttons" id="quiz-result-actions" style="margin-top: 12px; width:100%;">
+              <!-- Action buttons populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW: SERTIFIKAT KELULUSAN
+           ================================================================= -->
+      <section id="view-sertifikat" class="view-section">
+        <!-- Header -->
+        <header class="subpage-header-box cert-back-btn">
+          <div class="subpage-title">
+            <span>🎓</span>
+            <div>
+              <h2 class="text-gradient">Sertifikat Kelulusan</h2>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Penghargaan Peneliti AI Cilik Berprestasi</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" data-goto="dashboard">🏛️ Kembali ke Dashboard</button>
+        </header>
+
+        <div class="cert-container">
+          <!-- Scenario A: Certificate is Locked -->
+          <div class="card cert-locked-box" id="cert-locked-panel" style="display: flex;">
+            <div class="cert-lock-icon">🔒</div>
+            <h2 class="text-gradient" style="font-size: 1.5rem;">Sertifikat Peneliti AI Cilik Belum Terbuka!</h2>
+            <p style="color: var(--text-secondary); max-width: 550px;">
+              Untuk mendapatkan sertifikat kelulusan ini, kamu harus menyelesaikan semua tahapan pembelajaran di bawah ini terlebih dahulu:
+            </p>
+            
+            <!-- Checklist placeholder -->
+            <div id="cert-checklist-placeholder" style="width:100%;"></div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px;">
+              <button class="btn btn-primary" data-goto="materi">📚 Baca Materi</button>
+              <button class="btn btn-primary" data-goto="simulasi">🧪 Mainkan Simulasi</button>
+              <button class="btn btn-primary" data-goto="game">🎮 Selesaikan Game</button>
+              <button class="btn btn-primary" data-goto="latihan">📝 Latihan Soal</button>
+            </div>
+          </div>
+
+          <!-- Scenario B: Certificate is Unlocked & Rendered -->
+          <div id="certificate-render-frame" style="display: none; width: 100%;">
+            <!-- Certificate frame layout optimized for printable sizes -->
+            <div class="certificate-frame">
+              <div class="certificate-inner">
+                <!-- Borders design -->
+                <div class="cert-corner-top-left"></div>
+                <div class="cert-corner-top-right"></div>
+                <div class="cert-corner-bottom-left"></div>
+                <div class="cert-corner-bottom-right"></div>
+
+                <!-- Gold seal of excellence -->
+                <div style="position: absolute; top: 12px; right: 12px;">
+                  <div class="cert-gold-seal">🎖️</div>
+                </div>
+
+                <div class="cert-header">
+                  <h2>Sertifikat Kelulusan</h2>
+                  <h4>Peneliti AI Cilik Berprestasi</h4>
+                  <center><div class="cert-divider"></div></center>
+                </div>
+
+                <div class="cert-intro-text">
+                  Diberikan dengan penuh kehormatan kepada peneliti berbakat:
+                </div>
+
+                <div class="cert-student-name" id="cert-rendered-name">
+                  Nama Lengkap Siswa
+                </div>
+
+                <div class="cert-student-class" id="cert-rendered-class">
+                  Kelas 5-6 SD
+                </div>
+
+                <div class="cert-purpose-text">
+                  Atas keberhasilannya yang luar biasa menyelesaikan materi modul pembelajaran interaktif digital:
+                  <div class="cert-title-subject" style="margin-top: 6px;">Aibo dan Lab Cara Kerja AI</div>
+                  <div style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">Muatan: Keterampilan Koding dan Kecerdasan Artifisial • Subunit: Pengenalan dan Cara Kerja Kecerdasan Artifisial (Fase C)</div>
+                </div>
+
+                <!-- Signature layout -->
+                <div class="cert-footer-sig">
+                  <div class="sig-block">
+                    <span style="font-size: 0.7rem; color: #64748b;">Pendamping Belajar</span>
+                    <div style="font-family: Georgia, serif; font-style: italic; font-weight: bold; font-size: 1.1rem; color: #1e3a8a; margin-top: 4px;">Aibo Robot</div>
+                    <div class="sig-line">Sistem AI Tutor</div>
+                  </div>
+                  
+                  <div class="sig-block">
+                    <span style="font-size: 0.7rem; color: #64748b;">Tanggal Kelulusan</span>
+                    <div style="font-family: var(--font-code); font-weight: bold; font-size: 0.9rem; color: #334155; margin-top: 10px;">26 Juni 2026</div>
+                    <div class="sig-line">Verifikasi Lab Offline</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Actions row for certificate -->
+            <div style="display: flex; gap: 12px; margin-top: 24px; justify-content: center; width: 100%;" class="cert-back-btn">
+              <button class="btn btn-primary" id="btn-print-cert">🖨️ Cetak / Simpan PDF Sertifikat</button>
+              <button class="btn btn-secondary" data-goto="dashboard">🏛️ Kembali ke Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW: PENGATURAN (SETTINGS)
+           ================================================================= -->
+      <section id="view-pengaturan" class="view-section">
+        <!-- Header -->
+        <header class="subpage-header-box">
+          <div class="subpage-title">
+            <span>⚙️</span>
+            <div>
+              <h2 class="text-gradient">Pengaturan Aplikasi</h2>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Atur Audio, Nada Efek, dan Tampilan Visual Lab</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" data-goto="dashboard">🏛️ Kembali ke Dashboard</button>
+        </header>
+
+        <!-- Configuration rows -->
+        <div class="card settings-panel" style="max-width: 600px; margin: 0 auto; width:100%;">
+          <!-- Row 1: Music -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Musik Latar (Background Music) 🎵</h4>
+              <p style="color: var(--text-muted); font-size: 0.8rem;">Putar arpeggio synthesizer lembut yang santai di latar belakang.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-music" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Row 2: Sound Effects -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Efek Suara (Sound Effects) 🔊</h4>
+              <p style="color: var(--text-muted); font-size: 0.8rem;">Bunyi chime ceria untuk jawaban benar dan buzz untuk jawaban salah.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-sfx" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Row 3: Light/Dark theme switch -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Tema Tampilan (Light / Dark Mode) 🌗</h4>
+              <p id="setting-theme-text" style="color: var(--text-muted); font-size: 0.8rem;">Mode Aktif: Terang ☀️</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-theme">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="margin-top: 10px; border-top: 1px solid var(--card-border); padding-top: 16px; text-align: center;">
+            <button class="btn btn-secondary" data-goto="dashboard" style="width: 100%;">Selesai & Simpan Pengaturan ✓</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODAL OVERLAY ALERTS (CUSTOM-BUILT BOXES)
+           ================================================================= -->
+      <!-- Alert Overlay -->
+      <div class="modal-overlay" id="custom-modal-alert">
+        <div class="modal-box card">
+          <div class="modal-icon">🎉</div>
+          <h3 id="modal-alert-title">Judul Notifikasi</h3>
+          <p id="modal-alert-msg" style="color: var(--text-secondary); font-size: 0.95rem;">Isi pesan detail penjelasan notifikasi untuk siswa.</p>
+          <div class="modal-buttons">
+            <button class="btn btn-primary" id="modal-alert-btn-ok" style="width: 100%;">Mengerti & Lanjutkan 👍</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirm Dialog Overlay -->
+      <div class="modal-overlay" id="custom-modal-confirm">
+        <div class="modal-box card">
+          <div class="modal-icon">⚠️</div>
+          <h3 id="modal-confirm-title">Konfirmasi Penghapusan</h3>
+          <p id="modal-confirm-msg" style="color: var(--text-secondary); font-size: 0.95rem;">Apakah kamu yakin ingin melanjutkan tindakan ini?</p>
+          <div class="modal-buttons">
+            <button class="btn btn-secondary" id="modal-confirm-btn-no">Batal ❌</button>
+            <button class="btn btn-danger" id="modal-confirm-btn-yes">Ya, Setuju ✔️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer credit elements -->
+      <footer class="footer-text">
+        &copy; 2026 • AIBO si Robot AI • Konten Pembelajaran Interaktif Fase C Kelas 5–6 SD
+      </footer>
+
+    </div>
+
+    <!-- Application Script Dependencies -->
+    <script src="js/storage.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
